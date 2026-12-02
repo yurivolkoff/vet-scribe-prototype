@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анонсы новых функций Vet.AF · прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#263238}
+body{display:flex;flex-direction:column;overflow:hidden}
+#bar{flex:none;display:flex;align-items:center;gap:20px;padding:0 16px;height:44px;border-bottom:1px solid #e0e0e0;background:#fff}
+#bar h1{margin:0;font-size:14px;font-weight:600;white-space:nowrap}
+#tabs{display:flex;gap:4px;height:100%}
+#tabs a{display:flex;align-items:center;padding:0 14px;font-size:14px;color:#546e7a;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+#tabs a:hover{color:#263238}
+#tabs a.active{color:#009688;border-bottom-color:#009688;font-weight:500}
+#restart{margin-left:auto;font:inherit;font-size:13px;padding:5px 12px;border:1px solid #009688;color:#009688;background:#fff;border-radius:4px;cursor:pointer}
+#restart:hover{background:#e0f2f1}
+#hint{flex:none;padding:7px 16px;font-size:13px;color:#546e7a;background:#fafafa;border-bottom:1px solid #eee;min-height:33px}
+#stage{flex:1;min-height:0;overflow:hidden;position:relative;background:#eceff1}
+#stage iframe{position:absolute;left:0;top:0;border:0;background:#fff;transform-origin:0 0}
+@media (max-width:900px){#bar h1{display:none}}
+</style></head><body>
+<div id="bar">
+  <h1>Анонсы новых функций Vet.AF · прототип</h1>
+  <nav id="tabs">
+    <a href="#card" data-tab="card">Плашка при входе</a>
+    <a href="#modal" data-tab="modal">Окно при входе</a>
+    <a href="#tour" data-tab="tour">Тур в приёме</a>
+  </nav>
+  <button id="restart" type="button">Сначала</button>
+</div>
+<div id="hint"></div>
+<div id="stage"></div>
+<script>
+/* The demo screens were designed at 1600x900. Below 1600 px of width the iframe keeps its 1600 px layout
+   and is scaled down with a CSS transform (scale = width / 1600) so the screens look as designed. */
+var DESIGN_W = 1600;
+var TABS = {
+  card:  {src: 'landing.html#s1', hint: 'Нажмите «Как это работает» — откроется новость; колокольчик — список уведомлений; «Понятно» — закрыть плашку.'},
+  modal: {src: 'landing.html#s2', hint: 'Нажмите «Как это работает» — откроется новость; «Понятно» или × — окно закроется.'},
+  tour:  {src: 'visit.html#s3', hint: 'Нажмите «Показать, как записать приём» — тур из четырёх шагов («Далее», «Готово» на последнем); «Понятно» — закрыть подсказку.'}
+};
+var stage = document.getElementById('stage'), hint = document.getElementById('hint'), frame = null;
+function current() { var k = (location.hash || '#card').slice(1); return TABS[k] ? k : 'card'; }
+function fit() {
+  if (!frame) return;
+  var w = stage.clientWidth, h = stage.clientHeight, s = Math.min(1, w / DESIGN_W);
+  frame.style.width = (w / s) + 'px';
+  frame.style.height = (h / s) + 'px';
+  frame.style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
+}
+function load() {
+  var k = current(), t = TABS[k];
+  document.querySelectorAll('#tabs a').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === k); });
+  hint.textContent = t.hint;
+  if (frame) frame.remove();
+  frame = document.createElement('iframe');
+  frame.title = document.title;
+  frame.src = t.src;
+  stage.appendChild(frame);
+  fit();
+}
+window.addEventListener('hashchange', load);
+window.addEventListener('resize', fit);
+document.getElementById('restart').addEventListener('click', load);
+load();
+</script></body></html>

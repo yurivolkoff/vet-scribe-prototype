@@ -1,0 +1,294 @@
+<!doctype html>
+<html data-device="desktop" lang="ru"><head>
+<meta name="robots" content="noindex, nofollow">
+    <title>Демо: объявление после входа — Новости (предполагаемая стартовая страница)</title>
+    <meta charset="utf-8">
+    <meta name="keywords" content="
+【Warning】Also, invalid string(s) was passed to the Language class. See log file for details.">
+    <meta name="description" content="
+【Warning】Also, invalid string(s) was passed to the Language class. See log file for details.">
+    <link href="prototype/vetaf/i/favicon.png" rel="icon" type="image/png">
+    <link href="prototype/vetaf/css/base.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/jquery-ui.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/uploader.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/country.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/select.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/date-picker.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/image-cropper.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/notifications.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/messages.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/animal-status.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/assistant.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/delete-request.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/left-pane-slider.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/filter.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/common.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/employee/common.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/employee/content/messages.css" rel="stylesheet" type="text/css">
+    <link href="prototype/vetaf/css/frontend/components/telephony-ws.css" rel="stylesheet" type="text/css">    <link href="prototype/vetaf/css/frontend/libs/fancybox.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/libs/ckeditor.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/components/marking.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/components/ckeditor.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/components/sales.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/components/items-category-selector.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/history.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/diagnoses.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/documents.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/common.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/index.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/prescriptions.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/prescriptions.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/analyzes.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/laboratories/internal.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/components/categories-manager.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/hospital/dynamic.css" rel="stylesheet" type="text/css"><link href="prototype/vetaf/css/frontend/employee/content/patients/visits/hospital/appointments.css" rel="stylesheet" type="text/css">    <link href="prototype/vetaf/css/screens.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="ann.css">
+</head>
+<body data-ann="landing">
+    <div id="settings" data-title="" data-message="" data-success="" data-page="news" data-session="PROTOTYPE" data-user="0" data-office="0" data-currency=" ₽" data-timezone="Europe/Moscow" data-device="desktop">
+    </div>
+    <nav class="expanded" id="menu">
+        <header>
+            <a href="/" class="logo">
+                <span>V</span>
+                <span>VET</span>
+                <span>.AF</span>
+            </a>
+        </header>
+        <section class="general-menu">
+                            <div>
+                    <a data-page="news" href="/news" class="selected">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#news"></use></svg>
+                        <span>Новости</span>
+                                                    <span class="counter">11</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="dashboard" href="/dashboard">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#dashboard"></use></svg>
+                        <span>Сводка</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="timetable" href="/timetable">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#timetable"></use></svg>
+                        <span>Расписание</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="queue" href="/queue">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#queue"></use></svg>
+                        <span>Очередь</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="tasks" href="/tasks">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#tasks"></use></svg>
+                        <span>Календарь задач</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="owners" href="/owners">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#owners"></use></svg>
+                        <span>Владельцы</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="animals" href="/animals">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#animals"></use></svg>
+                        <span>Пациенты</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="bills" href="/bills">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#bills"></use></svg>
+                        <span>Счета</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="shop" href="/shop">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#shop"></use></svg>
+                        <span>Продажи</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="hospital" href="/hospital">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#hospital"></use></svg>
+                        <span>Стационар</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="laboratory" href="/laboratory">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#laboratory"></use></svg>
+                        <span>Лаборатория</span>
+                                            </a>
+                </div>
+                            <div>
+                    <a data-page="telephony" href="/telephony">
+                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#telephony"></use></svg>
+                        <span>Звонки</span>
+                                            </a>
+                </div>
+                                        <div class="multi">
+                    <header>
+                        <a href="#">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#stock"></use></svg>
+                            <span>Склад</span>
+                            <svg class="arrow"><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#arrow"></use></svg>
+                        </a>
+                    </header>
+                                            <a data-page="goods" href="/stock/goods">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#goods"></use></svg>
+                            <span>Товары</span>
+                        </a>
+                                            <a data-page="services" href="/stock/services">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#services"></use></svg>
+                            <span>Услуги</span>
+                        </a>
+                                            <a data-page="supplies" href="/stock/supplies">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#supplies"></use></svg>
+                            <span>Учёт</span>
+                        </a>
+                                    </div>
+                                        <div class="multi">
+                    <header>
+                        <a href="#">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#setting"></use></svg>
+                            <span>Настройки</span>
+                            <svg class="arrow"><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#arrow"></use></svg>
+                        </a>
+                    </header>
+                                            <a data-page="organization" href="/settings/organization">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#organization"></use></svg>
+                            <span>Организация</span>
+                        </a>
+                                            <a data-page="office" href="/settings/office">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#office"></use></svg>
+                            <span>Филиал</span>
+                        </a>
+                                            <a data-page="employees" href="/settings/employees">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#employees"></use></svg>
+                            <span>Сотрудники</span>
+                        </a>
+                                            <a data-page="documents" href="/settings/documents">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#documents"></use></svg>
+                            <span>Шаблоны</span>
+                        </a>
+                                    </div>
+                    </section>
+        <div data-ai="">
+            <div data-role="form" data-loader="skeleton" data-url="/components/assistant">
+                <span><svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#ai-assistant"></use></svg></span>
+                <span>Помощник</span>
+            </div>
+        </div>
+        <button data-url="/profile/menu" data-role="menu-collapse">
+            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#menu-collapse"></use></svg>
+        </button>
+    </nav>
+    <header id="top-header">
+        <div id="h-search">
+            <label class="search-field-block">
+                <input type="search" data-url="/search" data-style="search" data-append="#search-holder" autocomplete="off" placeholder="Поиск" class="ui-autocomplete-input">
+                <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#search"></use></svg>
+            </label>
+            <div id="search-holder"><ul id="ui-id-1" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;"></ul></div>
+        </div>
+        <div id="h-indications">    <a id="h-messages" title="Сообщения" data-role="form" data-loader="circle" data-url="/components/messages" href="#">
+        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#chat"></use></svg>
+        <span class="counter invisible">0</span>
+    </a>
+
+    <a id="h-online" title="Онлайн-запись" href="/online-requests">
+        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#online-requests"></use></svg>
+        <span class="counter">4</span>
+    </a>
+
+<a id="h-notifications" title="Уведомления" href="#" data-role="form" data-loader="circle" data-url="/components/notifications">
+    <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#notification"></use></svg>
+    <span class="counter">47</span>
+</a>
+
+    <a id="h-balance" title="Баланс" href="/settings/organization/tariffs">
+        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#wallet"></use></svg>
+        332 663 ₽
+    </a>
+</div>
+        <div id="h-profile">
+            <div class="profile">
+                <div data-target="avatar" class="avatar">
+                                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#user"></use></svg>
+                                    </div>
+                <section>
+                    <span class="title">Иванова Мария Петровна</span>
+                    <span>Ветеринарный центр «Пример»</span>
+                </section>
+            </div>
+            <div class="profile-menu-container">
+                <div class="profile-menu general-menu">
+                                            <div class="multi">
+                            <header>
+                                <a class="office-selector" href="#">
+                                    <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#change-office"></use></svg>
+                                    <span>Сменить филиал</span>
+                                    <svg class="arrow"><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#arrow"></use></svg>
+                                </a>
+                            </header>
+                            <main>
+                                                                    <a href="/profile/offices/change/2">
+                                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#tick"></use></svg>
+                                        <span>Ветеринарная клиника «Пример-2»</span>
+                                    </a>
+                                                                    <a class="current" href="/profile/offices/change/3">
+                                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#tick"></use></svg>
+                                        <span>Ветеринарный центр «Пример»</span>
+                                    </a>
+                                                                    <a href="/profile/offices/change/1">
+                                        <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#tick"></use></svg>
+                                        <span>ОРиИТ</span>
+                                    </a>
+                                                            </main>
+                        </div>
+                                        <div>
+                        <a href="/profile">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#profile"></use></svg>
+                            <span>Мой профиль</span>
+                        </a>
+                    </div>
+                                            <div>
+                            <a data-role="form" data-loader="skeleton" data-url="/modules/cashbox/operation/form" href="#">
+                                <span><svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#cashbox"></use></svg></span>
+                                <span>Онлайн-кассы</span>
+                            </a>
+                        </div>
+                                        <div><a href="/help">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#help"></use></svg>
+                            <span>Справка</span>
+                        </a></div>
+                    <div>
+                        <a href="/logout">
+                            <svg><use href="prototype/vetaf/i/frontend/employee/svg/icons.svg#logout"></use></svg>
+                            <span>Выход из системы</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+<div class="ann-news-wrap" id="ann-list">
+<h1 class="ann-page-title">Новости</h1>
+<div class="ann-news-list">
+  <div class="ann-news">
+    <div class="ann-news-date">13.10.2026</div><div class="ann-news-rail"></div>
+    <article class="ann-news-card">
+      <div class="ann-news-img"></div>
+      <div>
+        <h3>Расширены возможности внутренней лаборатории Vet.AF</h3>
+        <p>Мы доработали внутреннюю лабораторию Vet.AF: добавили новые параметры, несколько позитивных результатов и формулы для более гибкой настройки исследований.</p>
+        <div><span class="ann-tag">Лаборатория</span><span class="ann-tag">Обновление</span><span class="ann-tag">Анализы</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="ann-news">
+    <div class="ann-news-date">10.10.2026</div><div class="ann-news-rail"></div>
+    <article class="ann-news-card">
+      <div class="ann-news-img"></div>
+      <div>
+        <h3>Расширены настройки лаборатории в Vet.AF</h3>
+        <p>В Vet.AF появились новые возможности для настройки лабораторных показателей: текстовые результаты, несколько форматов записи и значения со знаками «меньше» и «больше».</p>
+        <div><span class="ann-tag">Лаборатория</span><span class="ann-tag">Обновление</span><span class="ann-tag">Анализы</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+</div>
+<div class="ann-news-wrap" id="ann-entry" hidden></div>
+</main>
+<script src="copy.js"></script>
+<script src="ann.js"></script>
+</body></html>

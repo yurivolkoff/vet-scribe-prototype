@@ -1,0 +1,135 @@
+/* Announcement layer for the demo of «Запись приёма». Built from work/ui-kit.md; only tokens of Peter's CSS (base.css :root).
+   Marked [kit] = as in ui-kit.md, [dev] = deviation (see work/build-notes.md). */
+
+/* demo only: the prototype's service panel (bottom right) must not appear in screenshots */
+.proto-bar { display: none !important; }
+
+/* ---- shared ---- */
+.ann-title { font: 600 1.125rem/1.3 'Inter', sans-serif; color: var(--grey-28-color); margin: 0 0 .5rem; }
+.ann-text  { font-size: .875rem; line-height: 1.35; letter-spacing: .01rem; color: var(--grey-64-color); margin: 0; }
+.ann-close { width: 1.875rem; height: 1.875rem; flex: 0 0 1.875rem; color: var(--grey-b4-color); stroke: currentColor;
+             cursor: pointer; transition: var(--transition); }
+.ann-close:hover { color: var(--green-color); transform: scale(1.1); }
+.ann-btn   { height: 2.5rem; min-height: 2.5rem; padding: .5rem 1.125rem; white-space: nowrap; }
+.ann-link  { color: var(--green-color); font-weight: 500; font-size: .875rem; cursor: pointer; text-decoration: none;
+             background: none; border: 0; padding: 0; font-family: inherit; }
+.ann-link:hover { color: var(--green-color); text-decoration: none; }
+.ann-media { position: relative; aspect-ratio: 16 / 9; border-radius: .25rem; background: var(--grey-fo-color); overflow: hidden; }
+.ann-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ann-play  { position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; border-radius: 50%;
+             background: var(--green-color); color: #FFF; display: flex; align-items: center; justify-content: center; }
+.ann-play svg { width: 1.5rem; height: 1.5rem; margin-left: .125rem; }
+.ann-cap   { font-size: .875rem; line-height: 1.35; color: var(--grey-64-color); margin: 1rem 0 0; }
+.ann-clickable { cursor: pointer; }
+
+/* ---- (a) notification card under the bell (S1): Peter's notification look (white card, grey timestamp row with the blue unread dot,
+   teal left bar as in his toast #floating-message) + a tail pointing at the bell. Position is set by ann.js from the bell. */
+.ann-notice { position: fixed; z-index: 1000; width: 27rem; max-width: calc(100vw - 2rem); box-sizing: border-box;
+  padding: 1rem 1.25rem 1.25rem; background: #FFF; border: var(--border-width) solid var(--grey-dc-color); border-left: .25rem solid var(--green-color);
+  border-radius: .5rem; box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.12); }
+.ann-notice::before { content: ''; position: absolute; top: -.4375rem; left: calc(var(--ann-tail, 20rem) - .4375rem + .125rem); width: .875rem; height: .875rem;
+  background: #FFF; border-top: var(--border-width) solid var(--grey-dc-color); border-left: var(--border-width) solid var(--grey-dc-color); transform: rotate(45deg); }
+.ann-notice-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; color: var(--grey-64-color); letter-spacing: .01rem; font-size: .875rem; }
+.ann-notice-meta .status { width: .5rem; height: .5rem; border-radius: 50%; background: var(--blue-color); flex: 0 0 auto; }
+.ann-notice .ann-title { margin: 0 0 .375rem; }
+.ann-notice footer { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-top: 1rem; }
+#h-notifications .counter { transition: none; }
+
+/* ---- (b) centered modal: Peter's dialog > section, only the body is ours ---- */
+dialog.ann-modal > section { width: 34rem; }   /* [dev] 34rem, Peter's 30rem clips a long headline (header is nowrap + ellipsis) */
+.ann-modal .ann-body { font-size: 1rem; line-height: 150%; margin: 0; }
+.ann-modal .ann-body + .ann-body { margin-top: .25rem; }
+.ann-modal .ann-pic { margin-top: 1rem; display: flex; justify-content: center; padding: 1rem; background: var(--grey-fa-color); border: var(--border-width) solid var(--grey-fo-color); border-radius: .5rem; }
+.ann-modal .ann-pic img { display: block; width: auto; max-width: 100%; height: auto; border-radius: .5rem; box-shadow: 0 .25rem .875rem rgba(0,0,0,.08); }
+.ann-modal .ann-actions { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-top: 1.25rem; }
+dialog.ann-video > section { width: 46rem; }   /* [dev] a video needs more than 30rem */
+.ann-video .ann-cap { font-size: 1rem; }
+
+/* ---- S1b: Peter's notifications window; his notifications.css does the list, we only add what his markup gets from JS (not captured) ---- */
+#notifications-dialog .list > section > div[data-id] a.details { font-weight: 500; }
+
+/* ---- (c) dim overlay with cut-out + bubble ---- */
+.ann-scrim { position: fixed; inset: 0; z-index: 1100; background: transparent; }
+.ann-spot  { position: fixed; z-index: 1101; pointer-events: none; left: var(--ann-x); top: var(--ann-y);
+  width: var(--ann-w); height: var(--ann-h); border-radius: var(--ann-r, .5rem);
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,.5), 0 0 0 .25rem rgba(0,150,136,.8); }   /* [dev] review: dim .5 (Peter's backdrop .4 has blur), ring .25rem .8 */
+.ann-bubble { position: fixed; z-index: 1102; width: 27.5rem; max-width: calc(100vw - 2.5rem); box-sizing: border-box;   /* [dev] 27.5rem, kit 22rem: two full-text buttons on one row */
+  padding: 1.25rem; background: #FFF; border-radius: .5rem; box-shadow: var(--box-shadow); outline: none; }
+.ann-bubble footer { display: flex; flex-wrap: wrap; justify-content: space-between;   /* safe «Понятно» left, primary right (kit: put the harmless button on the left) */ align-items: center; gap: .5rem; margin-top: 1rem; }
+.ann-bubble::before { content: ''; position: absolute; width: .875rem; height: .875rem; background: #FFF; transform: rotate(45deg); }
+.ann-bubble--left::before   { left: -.4375rem; top: var(--ann-ax, 1.5rem); }
+.ann-bubble--top::before    { top: -.4375rem; left: var(--ann-ax, 1.5rem); }
+.ann-bubble--right::before  { right: -.4375rem; top: var(--ann-ax, 1.5rem); }
+.ann-bubble--bottom::before { bottom: -.4375rem; left: var(--ann-ax, 1.5rem); }
+.ann-bubble header .ann-title { margin: 0 0 .5rem; }
+.ann-bubble .ann-text { font-size: .9375rem; line-height: 1.4; }   /* [dev] .9375rem in the bubble, a bit above the kit's .875rem for reading next to the page */
+
+/* ring on the focused element inside the cut-out (S4: the «Начать запись» button) */
+.ann-ring { position: fixed; z-index: 1101; pointer-events: none; border-radius: .25rem; box-shadow: 0 0 0 .125rem #FFF, 0 0 0 .3125rem rgba(0,150,136,.8); }
+/* bubble placed inside the cut-out over blank space (S5, S6: the fields span the whole width, so there is no free space beside them) */
+.ann-bubble--inside::before { display: none; }
+.ann-bubble--wide { width: 38rem; }
+
+/* ---- (d) tour step ---- */
+.ann-step-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.ann-progress  { font-size: .875rem; font-weight: 500; color: var(--grey-8c-color); font-variant-numeric: tabular-nums; }
+.ann-step-head .ann-close { margin-right: -.5rem; margin-top: -.25rem; margin-bottom: -.25rem; }
+.ann-step-foot { justify-content: space-between !important; }
+.ann-step-foot .ann-next { margin-left: auto; }
+.ann-bubble .ann-link { display: inline-block; margin-top: .75rem; }
+
+/* ---- (e) label «Новое» ---- */
+.ann-new, aside.left-section .ai-protocol-block > header .ann-new { display: inline-flex; min-width: 0; margin-left: .5rem; padding: .125rem .5rem .15rem;
+  font-size: .75rem; font-weight: 500; line-height: 1.2; cursor: default; pointer-events: none; user-select: none; flex: 0 0 auto; }
+
+/* ---- (f) landing page «Новости» (assumed landing) ---- */
+.ann-news-wrap { flex: 1 1 auto; min-width: 0; padding-left: 1.25rem; }
+.ann-page-title { font: 600 1.75rem/1.2 'Inter', sans-serif; margin: 1.25rem 0 1rem; color: #000; }   /* [kit, inference] */
+.ann-news-list { padding-right: 1.5rem; }
+.ann-news { position: relative; display: grid; grid-template-columns: 7.5rem 1.5rem 1fr; align-items: center; padding-bottom: 1rem; }
+.ann-news-date { justify-self: start; font-weight: 600; font-size: .9rem; background: #FFF; border-radius: .5rem; padding: .5rem 1rem;
+  box-shadow: 0 .25rem .875rem rgba(0,0,0,.035); position: relative; z-index: 1; }
+.ann-news-rail { align-self: stretch; position: relative; }
+.ann-news-rail::before { content: ''; position: absolute; left: 50%; top: 0; bottom: -1rem; width: 2px; margin-left: -1px; background: var(--grey-e6-color); }
+.ann-news:first-child .ann-news-rail::before { top: 50%; }
+.ann-news:last-child .ann-news-rail::before { bottom: 1rem; }
+.ann-news-rail::after { content: ''; position: absolute; left: 50%; top: calc(50% - .5rem); width: .5rem; height: .5rem; margin-left: -.25rem; border-radius: 50%; background: var(--green-color); }
+.ann-news-card { display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; padding: 1.25rem; border-radius: .5rem;
+  border: var(--border-width) solid rgba(0,150,136,.22);
+  background: linear-gradient(to left, rgba(0,150,136,.06), #FFF 60%); }   /* [kit, inference] */
+.ann-news-img { width: 9rem; height: 9rem; border-radius: .25rem; border: var(--border-width) solid var(--grey-e6-color); background: var(--grey-fa-color); overflow: hidden; }
+.ann-news-img img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.ann-news-card h3 { margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 600; text-transform: uppercase; color: #000; }
+.ann-news-card p { margin: 0 0 .5rem; font-size: .9375rem; line-height: 1.4; color: var(--grey-64-color); }
+.ann-news-card p b { font-weight: 600; color: var(--grey-28-color); }
+.ann-news-card .ann-news-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 .75rem; }
+.ann-news-card .ann-news-links .ann-link { font-size: .9375rem; }
+.ann-tag { display: inline-flex; padding: .25rem .75rem; margin-right: .5rem; border-radius: 999px;
+  background: var(--green-light-color); color: var(--green-color); font-size: .875rem; }   /* [kit, inference] */
+
+/* ---- S8: the news entry opened ---- */
+.ann-crumb { margin: 1.25rem 0 .25rem; }
+.ann-back { display: inline-flex; align-items: center; gap: .375rem; font-size: .9375rem; }
+.ann-back svg { width: 1.25rem; height: 1.25rem; color: currentColor; transform: rotate(180deg); }
+.ann-news--single { grid-template-columns: 7.5rem 1fr; align-items: start; padding-top: .5rem; }
+.ann-news--single .ann-news-date { margin-top: .25rem; }
+.ann-entry { display: block; }
+.ann-entry header { margin-bottom: 1rem; }
+.ann-entry h1 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.25; font-weight: 600; text-transform: uppercase; color: #000; }
+.ann-entry-body { display: grid; grid-template-columns: 24rem 1fr; gap: 1.5rem; align-items: start; }
+.ann-entry-video .ann-cap { margin: .5rem 0 0; font-size: .875rem; }
+.ann-entry-text section { margin-bottom: 1rem; }
+.ann-entry-text section:last-child { margin-bottom: 0; }
+.ann-entry-text h2 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; color: var(--grey-28-color); }
+.ann-entry-text p { margin: 0 0 .5rem; font-size: .9375rem; line-height: 1.45; color: var(--grey-64-color); }
+.ann-h3link, .ann-h3link:hover { color: inherit; text-decoration: none; }
+
+/* round 3 copy: label chips, numbered steps, tip, pause */
+.ann-notice-meta .ann-new { margin-left: 0; }
+.ann-notice-meta .ann-time { margin-left: auto; }
+.ann-modal .ann-modal-badge { margin: 0 0 .75rem; }
+.ann-modal .ann-modal-badge .ann-new { margin-left: 0; font-size: .8125rem; padding: .2rem .625rem; }
+.ann-steps { margin: 0 0 .5rem; padding-left: 1.25rem; }
+.ann-steps li { margin: 0 0 .25rem; font-size: .9375rem; line-height: 1.4; color: var(--grey-64-color); }
+.ann-news-card .ann-steps li { font-size: .9375rem; }
+.ann-entry-text .ann-tip b { font-weight: 600; color: var(--grey-28-color); }
