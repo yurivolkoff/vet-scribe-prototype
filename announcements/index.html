@@ -29,6 +29,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
     <a href="#card" data-tab="card">Плашка при входе</a>
     <a href="#modal" data-tab="modal">Окно при входе</a>
     <a href="#tour" data-tab="tour">Тур в приёме</a>
+    <a href="#guide" data-tab="guide">Справка</a>
   </nav>
   <button id="restart" type="button">Сначала</button>
 </div>
@@ -43,11 +44,12 @@ var TABS = {
   modal: {src: 'landing.html#s2', hint: 'Нажмите «Как это работает» — откроется новость; «Понятно» или × — окно закроется.'},
   tour:  {src: 'visit.html#s3', hint: 'Нажмите «Показать, как записать приём» — тур из четырёх шагов («Далее», «Готово» на последнем); «Понятно» — закрыть подсказку.'}
 };
+TABS.guide = {src: 'guide.html', hint: '', page: true};   // a normal responsive page: no 1600 px design width, no restart, no hint
 var stage = document.getElementById('stage'), hint = document.getElementById('hint'), frame = null;
 function current() { var k = (location.hash || '#card').slice(1); return TABS[k] ? k : 'card'; }
 function fit() {
   if (!frame) return;
-  var w = stage.clientWidth, h = stage.clientHeight, s = Math.min(1, w / DESIGN_W);
+  var w = stage.clientWidth, h = stage.clientHeight, s = TABS[current()].page ? 1 : Math.min(1, w / DESIGN_W);
   frame.style.width = (w / s) + 'px';
   frame.style.height = (h / s) + 'px';
   frame.style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
@@ -56,6 +58,8 @@ function load() {
   var k = current(), t = TABS[k];
   document.querySelectorAll('#tabs a').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === k); });
   hint.textContent = t.hint;
+  hint.style.display = t.page ? 'none' : '';
+  document.getElementById('restart').style.display = t.page ? 'none' : '';
   if (frame) frame.remove();
   frame = document.createElement('iframe');
   frame.title = document.title;
