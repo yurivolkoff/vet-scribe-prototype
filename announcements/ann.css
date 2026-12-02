@@ -64,6 +64,14 @@ dialog.ann-video > section { width: 46rem; }   /* [dev] a video needs more than 
 .ann-bubble header .ann-title { margin: 0 0 .5rem; }
 .ann-bubble .ann-text { font-size: .9375rem; line-height: 1.4; }   /* [dev] .9375rem in the bubble, a bit above the kit's .875rem for reading next to the page */
 
+/* round 4 (seamless tour): the layer is created once and only its opacity and geometry change (geometry is driven by ann.js).
+   Dim (spot) fades ~200 ms on open/close; ring and bubble fade ~150 ms; hidden elements do not take clicks. */
+.ann-spot, .ann-ring, .ann-bubble { opacity: 0; transition: opacity .2s ease-out; }
+.ann-ring, .ann-bubble { transition-duration: .15s; }
+.ann-spot.is-on, .ann-ring.is-on, .ann-bubble.is-on { opacity: 1; }
+.ann-bubble:not(.is-on) { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ann-spot, .ann-ring, .ann-bubble { transition: none; } }
+
 /* ring on the focused element inside the cut-out (S4: the «Начать запись» button) */
 .ann-ring { position: fixed; z-index: 1101; pointer-events: none; border-radius: .25rem; box-shadow: 0 0 0 .125rem #FFF, 0 0 0 .3125rem rgba(0,150,136,.8); }
 /* bubble placed inside the cut-out over blank space (S5, S6: the fields span the whole width, so there is no free space beside them) */

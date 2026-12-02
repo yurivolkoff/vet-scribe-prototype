@@ -1571,9 +1571,20 @@
       if (a.dataset.proto === 'skip' && !draftReady) { clearLater(); stopMic(); recStarted = true; secs = 754; startDraft(); }
     }, true);
     document.body.appendChild(pb);
-    // demo hook (build_demo.py): the announcement layer sets the card state without a microphone
+    // demo hook (build_demo.py, round 4): the announcement layer moves the card between states in memory, forwards AND backwards,
+    // without a microphone and without a reload. Forward = the prototype's own setState('recording') / ready(). Backward past «ready»
+    // = undraft(): it removes what ready() / renderAll() put on the page (the .sx-host blocks, .sx-has / .sx-alt-on marks, the body
+    // flags) and sets draftReady = false; the tour never accepts or edits a suggestion, so nothing else needs restoring.
+    const idleCls = card.className;
+    const undraft = () => {
+      if (!draftReady) return;
+      draftReady = false; delete document.body.dataset.protoDraft; document.body.classList.remove('sx-ready');
+      qa('.sx-host').forEach(h => h.remove());
+      qa('.sx-has, .sx-alt-on').forEach(e => e.classList.remove('sx-has', 'sx-alt-on'));
+    };
     window.__annScribe = {
-      recording() { clearLater(); stopMic(); recStarted = true; secs = 252; setState('recording'); },
+      idle() { undraft(); clearLater(); stopMic(); recStarted = false; secs = 0; setState('idle'); card.className = idleCls; },
+      recording() { undraft(); clearLater(); stopMic(); recStarted = true; secs = 252; setState('recording'); },
       ready() { clearLater(); stopMic(); recStarted = true; secs = 754; ready(); }
     };
     // shortcuts: #draft — straight to the suggestions (A); #state=<key> — one of the states above
