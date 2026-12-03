@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vet.AF: программа учёта и управления ветеринарной клиникой (прототип P1: петля превращается в плеер)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Base: replica of vetaf.ru homepage (2026-12-03). Video prototypes copy this file. ===== */
+:root {
+  --green: #009688;          /* brand teal as used on the site */
+  --grey-e6: #E6E6E6; --grey-f0: #F0F0F0; --grey-fa: #FAFAFA; --grey-f5: #F5F5F5;
+  --grey-b4: #B4B4B4; --grey-64: #646464;
+  --header-height: 6rem;
+  --pad-x: 10%;
+}
+html { font-size: 14px; }                       /* site scales root font by viewport width */
+@media (min-width: 576px)  { html { font-size: 10px; } }
+@media (min-width: 768px)  { html { font-size: 11px; } }
+@media (min-width: 992px)  { html { font-size: 12px; } }
+@media (min-width: 1200px) { html { font-size: 13px; } }
+@media (min-width: 1400px) { html { font-size: 14px; } }
+@media (min-width: 1600px) { html { font-size: 15px; } }
+@media (min-width: 1920px) { html { font-size: 16px; } }
+@media (max-width: 575px)  { html { font-size: 14px; } }
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; color: #000; background: #fff;
+  font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+* { box-sizing: border-box; }
+
+/* Buttons */
+.button { display: inline-flex; justify-content: center; align-items: center; gap: .5rem;
+  height: 3rem; padding: .75rem 1.125rem; border-radius: .25rem; border: 1px solid var(--grey-e6);
+  background: #fff; color: var(--grey-64); font: 500 1rem/1.2 'Inter', sans-serif; cursor: pointer;
+  transition: all .2s ease; white-space: nowrap; }
+.button:hover { border-color: var(--green); box-shadow: 0 0 0 .1875rem rgba(0,150,136,.12); }
+.button.green { background: var(--green); border-color: var(--green); color: #fff; }
+.button.green-title { background: var(--grey-fa); border-color: var(--grey-f0); color: var(--green); }
+.button.green-title:hover { background: var(--green); color: #fff; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* Header */
+#top-header { background: #fff; padding-inline: 2.5rem; display: flex; align-items: center;
+  justify-content: space-between; position: sticky; top: 0; z-index: 100; height: var(--header-height);
+  box-shadow: 0 .5rem 2rem rgba(0,0,0,.015); border-bottom: 1px solid rgba(0,0,0,.04); }
+#top-header > div { display: flex; gap: 1rem; }
+.logo { font-size: 1.5rem; font-weight: 700; }
+.logo span:first-child { color: var(--green); }
+.logo span:last-child { color: #000; }
+#top-header nav { display: flex; }
+#top-header nav a { color: var(--grey-b4); border-radius: .5rem; padding: .875rem 1.75rem;
+  letter-spacing: .01rem; font-weight: 500; }
+#top-header nav a:hover { background: rgba(0,0,0,.04); }
+
+/* Main: five full-height sections with scroll-snap */
+main { width: 100%; height: calc(100% - var(--header-height)); overflow-y: scroll;
+  scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #DCDCDC transparent; }
+main h1 { font-weight: 600; font-size: 4rem; margin: 0; text-wrap: balance; }
+main h2 { font-weight: 500; font-size: 2.8rem; margin: 0; text-wrap: balance; }
+main .description { font-size: 1.5rem; width: 60%; text-wrap: balance; }
+.step, .step-5 > .step-5-text { scroll-snap-align: start; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2.5rem; text-align: center; padding-inline: var(--pad-x); }
+.step-5 { display: flex; flex-direction: column; scroll-snap-align: start; height: 100%; }
+.step-5 > .step-5-text { flex: 1 1 auto; height: auto; gap: 2.5rem; }
+
+/* Section 2 */
+.step-2 .image { border-radius: 1rem; height: 60svh; width: 70%;
+  background: var(--grey-f5) url('../assets/step-2-1.png') no-repeat center bottom; background-size: contain; }
+/* Section 3 */
+.icons { display: grid; grid-template-columns: repeat(3, 20%); gap: 3.75rem; height: 50%; width: 100%; justify-content: center; }
+.icons div { border-radius: 1rem; background: var(--grey-fa) no-repeat bottom; background-size: cover; }
+.icons div:nth-child(1) { background-image: url('../assets/step-3-doctor.png'); }
+.icons div:nth-child(2) { background-image: url('../assets/step-3-clinic.png'); }
+.icons div:nth-child(3) { background-image: url('../assets/step-3-organization.png'); }
+/* Section 4 */
+.step-4 img { max-width: 70%; max-height: 55svh; height: auto; width: auto; object-fit: contain; }
+
+/* Footer */
+#bottom-footer { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 1rem;
+  color: var(--grey-64); padding: 2.25rem var(--pad-x); margin-top: 3.75rem;
+  background: linear-gradient(180deg, #FFF 0%, #F8FCFB 45%, #EEF8F5 72%, #E3F4EF 100%); }
+#bottom-footer > div { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem;
+  font-size: 1rem; line-height: 1.35; font-weight: 500; white-space: nowrap; text-align: left; }
+#bottom-footer > div > span { margin-left: .75rem; }
+#stores { display: flex; flex-direction: row !important; gap: .5rem !important; }
+#stores a { display: inline-flex; align-items: center; height: 2rem; padding: 0 .75rem; border-radius: .5rem;
+  background: rgba(255,255,255,.75); box-shadow: 0 .375rem 1rem rgba(0,0,0,.035); font-size: .8rem; color: var(--grey-64); }
+#bottom-footer > a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.125rem;
+  border-radius: .625rem; background: rgba(255,255,255,.72); font-size: .9375rem; font-weight: 500;
+  white-space: nowrap; box-shadow: 0 .375rem 1rem rgba(0,0,0,.025); }
+
+/* Phone: the real site switches to a plain vertical flow with small buttons-only header */
+@media (max-width: 575px) {
+  #top-header { padding-inline: 1rem; }
+  #top-header nav { display: none; }
+  #top-header > div { gap: .5rem; }
+  #top-header .button { height: 2.5rem; padding: .5rem .75rem; font-size: .85rem; }
+  .logo { font-size: 1.3rem; }
+  main { scroll-snap-type: none; display: flex; flex-direction: column; gap: 5rem; height: calc(100% - var(--header-height)); }
+  main h1, main h2 { font-size: 2rem; }
+  main .description { font-size: 1rem; width: 100%; }
+  .step, .step-5 > .step-5-text { height: auto; gap: 1.75rem; padding-inline: 5%; }
+  .step-1 { padding-top: 2rem; }
+  .step-5 { height: auto; }
+  .step-2 .image { height: 10rem; width: 100%; }
+  .icons { height: 10rem; gap: 3%; grid-template-columns: repeat(3, 1fr); }
+  .step-4 img { max-width: 100%; max-height: none; }
+  #bottom-footer { grid-template-columns: 1fr; padding: 1.5rem 5%; justify-items: start; }
+  #bottom-footer > div { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { main { scroll-behavior: auto; } }
+
+/* ===== P1: hero loop turns into the player in place ===== */
+.step-1 { gap: 1.25rem; padding-block: 1rem; --fh: clamp(14rem, calc(100svh - var(--header-height) - 24rem), 42rem); }
+.step-1 h1 { font-size: 3.2rem; line-height: 1.15; }
+.step-1 .description { font-size: 1.35rem; width: 70%; }
+.player { position: relative; aspect-ratio: 16/9; width: min(100%, calc(var(--fh) * 16 / 9)); flex: none;
+  border-radius: 1rem; overflow: hidden; background: #0b2e2a; isolation: isolate;
+  box-shadow: 0 1.25rem 3rem rgba(0,60,52,.18), 0 0 0 1px rgba(0,0,0,.06); }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b2e2a;
+  transition: opacity .45s ease; }
+.player .v-full { opacity: 0; pointer-events: none; object-fit: contain; }
+.player[data-state="playing"] .v-full, .player[data-state="ended"] .v-full { opacity: 1; pointer-events: auto; }
+.player[data-state="playing"] .v-loop, .player[data-state="ended"] .v-loop { opacity: 0; }
+/* the whole loop is one big button; the pill is its visible label */
+.open { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
+  display: flex; align-items: flex-end; justify-content: flex-start; padding: 1.25rem; font: inherit; }
+.open::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%);
+  transition: background .25s ease; }
+.open:hover::before, .open:focus-visible::before { background: linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.5) 100%); }
+.open:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.pill { position: relative; display: inline-flex; align-items: center; gap: .75rem; height: 3.25rem; padding: 0 1.5rem 0 .5rem;
+  border-radius: 99px; background: #fff; color: #0b2e2a; font-weight: 600; font-size: 1.05rem; white-space: nowrap;
+  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.25); transition: background .2s ease, color .2s ease, transform .2s ease; }
+.pill .ico { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--green); display: grid; place-items: center; transition: background .2s; }
+.pill .ico svg { width: 1rem; height: 1rem; fill: #fff; margin-left: .12rem; }
+.pill .lead-s { display: none; }
+.pill small { font-weight: 500; color: var(--grey-64); font-size: inherit; transition: color .2s; }
+.open:hover .pill, .open:focus-visible .pill { background: var(--green); color: #fff; transform: translateY(-2px); }
+.open:hover .pill small, .open:focus-visible .pill small { color: rgba(255,255,255,.85); }
+.open:hover .pill .ico, .open:focus-visible .pill .ico { background: #fff; }
+.open:hover .pill .ico svg, .open:focus-visible .pill .ico svg { fill: var(--green); }
+.badge { position: absolute; z-index: 3; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: .5rem; height: 2rem; padding: 0 .875rem;
+  border-radius: 99px; background: rgba(11,46,42,.72); color: #fff; font-size: .85rem; font-weight: 500; pointer-events: none; }
+.badge i { width: .5rem; height: .5rem; border-radius: 50%; background: #5eead4; }
+.player:not([data-state="loop"]) .open, .player:not([data-state="loop"]) .badge { display: none; }
+.player[data-state="loading"] .pill small { display: none; }
+.close { position: absolute; z-index: 4; top: 1rem; right: 1rem; display: none; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 1rem;
+  border: 0; border-radius: 99px; background: rgba(11,46,42,.78); color: #fff; font: 500 .95rem 'Inter', sans-serif; cursor: pointer; }
+.close:hover { background: rgba(11,46,42,.95); }
+.close svg { width: .85rem; height: .85rem; stroke: #fff; stroke-width: 2.2; fill: none; }
+.player[data-state="playing"] .close, .player[data-state="ended"] .close, .player[data-state="loading"] .close { display: inline-flex; }
+.end { position: absolute; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background: rgba(8,36,33,.92); color: #fff; text-align: center; padding: 1.5rem; }
+.player[data-state="ended"] .end { display: flex; }
+.end p { margin: 0; font-size: 1.75rem; font-weight: 600; text-wrap: balance; }
+.end .row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.end .button.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+.end .button.ghost:hover { border-color: #fff; box-shadow: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 575px) {
+  .step-1 h1 { font-size: 2rem; } .step-1 .description { width: 100%; font-size: 1rem; }
+  .player { width: 100%; border-radius: .75rem; }
+  .pill { height: 2.75rem; font-size: .9rem; padding-right: 1rem; gap: .5rem; } .pill .lead { display: none; } .pill .lead-s { display: inline; }
+  .pill .ico { width: 2rem; height: 2rem; } .open { padding: .75rem; } .badge { top: .6rem; right: .6rem; font-size: .75rem; height: 1.75rem; }
+  .end p { font-size: 1.2rem; } .end { gap: .9rem; } .end .button { height: 2.5rem; font-size: .9rem; padding-inline: .8rem; }
+  .close { top: .6rem; right: .6rem; height: 2.25rem; }
+}
+@media (max-height: 760px) and (min-width: 576px) { .step-1 h1 { font-size: 2.8rem; } }
+</style>
+</head>
+<body>
+<header id="top-header">
+  <a class="logo" href="#" aria-label="Vet.AF, на главную"><span>VET</span><span>.AF</span></a>
+  <nav aria-label="Основное меню">
+    <a href="#">О системе</a><a href="#">Сравнение</a><a href="#">Цены</a><a href="#">Контакты</a>
+  </nav>
+  <div>
+    <a class="button green-title" href="#">Войти</a>
+    <a class="button" href="#">Зарегистрироваться</a>
+  </div>
+</header>
+
+<main id="page-home">
+  <section class="step step-1">
+    <h1>Программа учёта и управления ветеринарной клиникой</h1>
+    <div class="description">За счёт простоты и удобства вы не потеряете ни одного хвостатого пациента</div>
+    <a href="#" class="button green">Попробовать бесплатно</a>
+    <div class="player" id="player" data-state="loop">
+      <video class="v-loop" id="loop" muted autoplay loop playsinline preload="auto" poster="../media/poster-loop.jpg" aria-hidden="true" tabindex="-1">
+        <source src="../media/loop-720.mp4" type="video/mp4">
+      </video>
+      <video class="v-full" id="full" playsinline preload="none" poster="../media/poster-overview.jpg" aria-label="Обзор Vet.AF со звуком">
+        <source src="../media/overview-720.mp4" type="video/mp4">
+      </video>
+      <span class="badge" aria-hidden="true"><i></i>Превью без звука</span>
+      <button type="button" class="open" id="open" aria-label="Смотреть обзор со звуком, 2 минуты">
+        <span class="pill"><span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span>
+          <span id="pilltext"><span class="lead">Смотреть о</span><span class="lead-s">О</span>бзор со звуком <small>· 2 минуты</small></span></span>
+      </button>
+      <button type="button" class="close" id="close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>Закрыть</button>
+      <div class="end" id="end">
+        <p>Хотите так же в своей клинике?</p>
+        <div class="row">
+          <a href="#" class="button green" id="try">Попробовать бесплатно</a>
+          <button type="button" class="button ghost" id="again">Посмотреть ещё раз</button>
+        </div>
+      </div>
+      <div class="sr" role="status" id="live"></div>
+    </div>
+  </section>
+
+  <section class="step step-2">
+    <h2>16-летний опыт создания сервисов для животных</h2>
+    <div class="description">Используя опыт создания крупнейшей базы данных чипированных животных AnimalFace© в СНГ, мы предлагаем революционный сервис в области управления ветеринарной организацией</div>
+    <div class="image" role="img" aria-label="Экран системы Vet.AF"></div>
+  </section>
+
+  <section class="step step-3">
+    <h2>Размер имеет значение</h2>
+    <div class="description">Сервис «Vet.AF» подойдёт абсолютно любым организациям: от частно-практикующих ветеринарных врачей до крупных сетевых ветеринарных клиник</div>
+    <div class="icons"><div></div><div></div><div></div></div>
+  </section>
+
+  <section class="step step-4">
+    <h2>Автоматизируем рутинные задачи</h2>
+    <div class="description">«Vet.AF» предлагает не только современный и простой в освоении инструмент, который ускорит работу сотрудников и выполнит большую часть организационной работы</div>
+    <img src="../assets/step-4-1.png" alt="Автоматизируем рутинные задачи">
+  </section>
+
+  <section class="step-5">
+    <div class="step-5-text">
+      <h1>Мы стремимся взять на себя всю рутинную работу, чтобы вы могли посвятить своё время и энергию тому, что для вас главное — заботе о животных</h1>
+      <div class="description">Ваша работа начинается мгновенно, а на освоение основных функций системы вам понадобится не более 15 минут — проще не бывает!</div>
+    </div>
+    <footer id="bottom-footer">
+      <div>
+        <span>Vet.AF &copy; 2018-2026</span>
+        <div id="stores">
+          <a href="#">App Store</a><a href="#">Google Play</a><a href="#">RuStore</a>
+        </div>
+      </div>
+      <a href="#">Пользовательское соглашение</a>
+      <a href="#">Политика конфиденциальности</a>
+    </footer>
+  </section>
+</main>
+<script>
+(function(){
+  var p=document.getElementById('player'), loop=document.getElementById('loop'), full=document.getElementById('full'),
+      openB=document.getElementById('open'), closeB=document.getElementById('close'), again=document.getElementById('again'),
+      live=document.getElementById('live'), pill=document.getElementById('pilltext');
+  var pillHTML=pill.innerHTML, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ loop.removeAttribute('autoplay'); loop.pause(); }
+  function say(t){ live.textContent=t; }
+  function setState(s){ p.dataset.state=s; }
+  var fromStart=false;
+  function start(restart){
+    setState('loading'); pill.textContent='Загружаем…';
+    if(restart===true||fromStart){ try{ full.currentTime=0; }catch(e){} fromStart=false; }
+    full.muted=false; full.controls=true;
+    var pr=full.play();
+    if(pr&&pr.catch) pr.catch(function(){ /* blocked: show native controls on the full video */ full.controls=true; setState('playing'); });
+    say('Обзор запущен');
+  }
+  full.addEventListener('playing',function(){ if(p.dataset.state==='loop'){ full.pause(); return; } setState('playing'); loop.pause(); full.focus({preventScroll:true}); });
+  full.addEventListener('ended',function(){ setState('ended'); fromStart=true; full.controls=false; document.getElementById('try').focus({preventScroll:true}); say('Обзор закончился'); });
+  function close(){
+    full.pause(); setState('loop'); pill.innerHTML=pillHTML;
+    if(!reduce){ var q=loop.play(); if(q&&q.catch) q.catch(function(){}); }
+    openB.focus({preventScroll:true}); say('Возврат к превью');
+  }
+  openB.addEventListener('click',function(){ start(); });
+  closeB.addEventListener('click',close);
+  again.addEventListener('click',function(){ start(true); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && p.dataset.state!=='loop'){ e.preventDefault(); close(); } });
+  // do not burn bandwidth when the hero is off screen
+  if('IntersectionObserver' in window && !reduce){
+    new IntersectionObserver(function(en){ if(p.dataset.state!=='loop') return; en[0].isIntersecting? loop.play().catch(function(){}) : loop.pause(); },{threshold:.1}).observe(p);
+  }
+})();
+</script>
+</body>
+</html>

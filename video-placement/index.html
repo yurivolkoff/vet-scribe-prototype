@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Видео на главной Vet.AF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: product memo for a decision, calm and exact
+   IDEA: a review bench: the real vetaf.ru first screen running live in a device frame, three versions side by side
+   PICTURE: the live prototype in a browser frame, switchable P1/P2/P3 and computer/phone
+   COLOUR and TYPE: Vet.AF white + teal #0f8f7e, near-black ink; Inter like the product
+   LAYOUT: verdict + live bench in the first screen; comparison table; collapsible research, refs, video cuts; questions */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1514);--ink:light-dark(#14181a,#e8efed);--mut:light-dark(#5b6669,#9aaaa7);--line:light-dark(#e3e9e8,#253130);--soft:light-dark(#f2f7f6,#16201f);--teal:light-dark(#0f8f7e,#3cc3ad);--tealbg:light-dark(#e2f3ef,#123430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.kicker{color:var(--mut);font-size:14px;padding-top:32px}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:6px 0 16px;text-wrap:balance;letter-spacing:-.01em;max-width:24em}
+h2{font-size:22px;line-height:1.2;margin:0}
+h3{font-size:17px;margin:18px 0 8px}
+.top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:26px}
+.top ul{margin:0;padding-left:20px}.top li{margin:0 0 9px}
+.bench{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--ink);padding:9px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.bar a{margin-left:auto;font-size:14px;font-weight:600}
+.stage{position:relative;overflow:hidden;background:var(--soft)}
+.stage iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.desc{padding:12px 14px;font-size:15px;border-top:1px solid var(--line);background:var(--bg)}
+.desc b{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td b{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;background:var(--tealbg);color:var(--teal);white-space:nowrap}
+.tag.g{background:var(--soft);color:var(--mut)}
+nav.scroll{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 16px;border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--teal);font-weight:700;font-size:20px;line-height:1.1}
+details[open]>summary::before{content:"–"}
+summary small{display:block;color:var(--mut);font-size:15px;margin-top:4px;font-weight:400}
+.body{padding:0 0 26px 30px}
+.basis{font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.pair .imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair img,.gal img{width:100%;display:block;border-radius:6px;border:1px solid var(--line)}
+.pair p{margin:8px 0 0;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal figure{margin:0}.gal figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;background:var(--soft)}
+.q p{margin:0 0 8px}.q .ctx{font-size:14px;color:var(--mut)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;min-height:44px;cursor:pointer}
+.q input[type=radio]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.q textarea{width:100%;min-height:64px;font:16px/1.45 Inter,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.q textarea:focus,.q input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.st{font-size:13px;color:var(--mut);min-height:18px}
+code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.pairs{grid-template-columns:1fr}.body{padding-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+html{scroll-padding-top:20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Vet.AF · демо-видео на главной vetaf.ru · три прототипа · 3 декабря 2026</div>
+<h1>Рекомендую P2: петля продукта на первом экране и короткие ролики по ролям</h1>
+
+<section class="top">
+  <div>
+    <ul>
+      <li><b>Классическая главная CRM:</b> заголовок, одна-две кнопки и картинка продукта. У 53% из 288 SaaS-главных это интерфейс продукта, а плеер с кнопкой воспроизведения стоит только у 5%. Тихая петля интерфейса на первом экране — живой приём: Airtable, Slack, monday.com.</li>
+      <li><b>Ближе всех к P2 — первый экран Slack.</b> Там тихая петля продукта, а под ней вкладки сценариев, которые меняют ролик на том же месте. По ролям так не делает никто из 26 просмотренных сайтов, по сценариям — Slack.</li>
+      <li><b>Опасение «не досмотрят» данные подтверждают, но мягко.</b> Ролики до минуты досматривают 65–66%, а 1–2 минуты — около 56% (Vidyard, вендор). Данных, что ролики по ролям дают больше регистраций, нет.</li>
+      <li><b>Как петля становится видео со звуком:</b> есть четыре живых примера. На месте, с 0:00 — Wistia. Поверх страницы — Slack, Abridge, Битрикс24. В P1 и P2 сделано «на месте», в P3 — «поверх».</li>
+      <li><b>Уверенность средняя.</b> Сайты проверены глазами в браузере, а цифры — от вендоров видео. Публичного A/B-теста «видео на первом экране против видео ниже» нет.</li>
+    </ul>
+  </div>
+  <div class="bench" id="bench">
+    <div class="bar">
+      <span class="seg" role="group" aria-label="Прототип">
+        <button type="button" data-p="p1" aria-pressed="false">P1 · петля</button>
+        <button type="button" data-p="p2" aria-pressed="true">P2 · роли</button>
+        <button type="button" data-p="p3" aria-pressed="false">P3 · классика</button>
+      </span>
+      <span class="seg" role="group" aria-label="Устройство">
+        <button type="button" data-d="desk" aria-pressed="true">Компьютер</button>
+        <button type="button" data-d="phone" aria-pressed="false">Телефон</button>
+      </span>
+      <a id="open" href="p2/index.html">Открыть отдельно</a>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Прототип главной vetaf.ru" src="p2/index.html"></iframe></div>
+    <div class="desc" id="desc"></div>
+  </div>
+</section>
+
+
+</div>
+
+<script>
+{
+const P={
+ p1:{t:'P1 · петля на первом экране, кадр сам становится плеером',d:'Под кнопкой «Попробовать бесплатно» крутится короткая петля без звука, на ней плашка «Смотреть обзор со звуком · 2 минуты». Клик — в той же рамке начинается полный обзор с 0:00 со звуком. В конце: «Попробовать бесплатно» и «Посмотреть ещё раз».'},
+ p2:{t:'P2 · петля и короткие ролики по ролям на первом экране',d:'Блок «Vet.AF за пару минут»: по умолчанию тихое превью всего обзора, рядом роли с длительностью. «Смотреть со звуком» включает звук на месте. После ролика роли предлагается следующая роль и «Попробовать бесплатно».'},
+ p3:{t:'P3 · классика: кнопка «Смотреть обзор» и плеер с главами поверх страницы',d:'Статичная картинка продукта и вторая кнопка рядом с главной. Клик открывает плеер поверх страницы, справа главы: Обзор, Врачу, Владельцам животных, Руководителю. Esc закрывает.'}
+};
+const D={desk:[1440,900],phone:[390,844]};
+let cur='p2',dev='desk';
+const stage=document.getElementById('stage'),fr=document.getElementById('frame'),open=document.getElementById('open'),desc=document.getElementById('desc');
+function fit(){const [w,h]=D[dev];const W=stage.clientWidth;const maxH=dev==='desk'?Infinity:560;let s=Math.min(W/w,1,maxH/h);fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform=`scale(${s})`;fr.style.left=Math.max(0,(W-w*s)/2)+'px';stage.style.height=Math.round(h*s)+'px'}
+function show(){fr.src=cur+'/index.html';open.href=cur+'/index.html';desc.innerHTML='';const b=document.createElement('b');b.textContent=P[cur].t;desc.append(b,document.createTextNode(P[cur].d));
+ document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===cur));document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dev));fit()}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.p;show()}));
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{dev=b.dataset.d;fit();document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dev))}));
+const ro=new ResizeObserver(fit);ro.observe(stage);show();
+
+}
+</script>
+</body>
+</html>
